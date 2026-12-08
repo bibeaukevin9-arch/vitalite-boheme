@@ -43,6 +43,17 @@ body.vb h1 em, body.vb h1 i, body.vb h2 em, body.vb h2 i, body.vb h3 em, body.vb
   display: flex; align-items: center; padding-left: max(24px, calc((100vw - 1280px) / 2 + 24px)); font-family: var(--vb-sans); }
 .vb-marque { font-family: var(--vb-serif); font-size: 26px; font-weight: 500; color: var(--vb-creme); text-decoration: none; white-space: nowrap; margin-right: auto; letter-spacing: .005em; }
 .vb-marque i { color: var(--vb-or-clair); font-style: italic; }
+/* « Massothérapie » à côté de la marque (Kevin, 8 déc. 2026 : faire le lien avec le premier service) */
+.vb-metier { font-family: var(--vb-sans); font-size: 14px; font-weight: 400; letter-spacing: .06em; color: var(--vb-sur-pierre);
+  margin-left: 16px; padding-left: 16px; border-left: 1px solid #3d3229; vertical-align: 4px; }
+.vb-metier [data-en] { display: none; }
+body.en .vb-metier [data-fr] { display: none; }
+body.en .vb-metier [data-en] { display: inline; }
+/* Sous 1100 px, il ne tient plus à côté sans pousser Réserver hors de l'écran : il passe dessous, en petit */
+@media (max-width: 1100px) {
+  .vb-marque { display: inline-block; line-height: 1.05; }
+  .vb-metier { display: block; font-size: 11px; margin: 3px 0 0; padding: 0; border: 0; vertical-align: 0; letter-spacing: .08em; }
+}
 .vb-liens { list-style: none; display: flex; align-items: center; height: 100%; margin: 0; padding: 0; }
 .vb-liens li { display: flex; align-items: center; height: 100%; }
 .vb-liens a { font-family: var(--vb-serif); font-style: italic; font-size: 19px; color: #e2d6c5; text-decoration: none; padding: 0 18px;
@@ -102,6 +113,31 @@ body.vb h1 em, body.vb h1 i, body.vb h2 em, body.vb h2 i, body.vb h3 em, body.vb
 /* Les grands boutons propres à chaque page suivent la même règle */
 body.vb .caisse, body.vb .btn-ajout, body.vb .btn-sombre, body.vb .cta, body.vb .btn-submit, body.vb .envoyer, body.vb .cta-flottant, body.vb .btn,
 body.vb #btn-dl-pdf { text-transform: uppercase; letter-spacing: .16em; font-size: 12.5px; }
+
+/* ---------- Les questions fréquentes (accueil, application, boutique), Kevin, 8 déc. 2026 ----------
+   Une FAQ par page, chacune dans son domaine. La réponse est écrite dans la page même quand la case
+   est fermée (<details>) : les robots des IA la lisent sans exécuter de script. */
+.vb-faq-section { padding: 100px 0 90px; border-top: 1px solid var(--vb-trait); background: var(--vb-papier); color: var(--vb-encre); }
+.vb-faq-titre { font-family: var(--vb-serif); font-weight: 400; font-size: clamp(36px, 4vw, 52px); line-height: 1; letter-spacing: -.01em; margin: 0 0 28px; color: var(--vb-encre); }
+.vb-faq-app { margin: 44px 0 34px; }
+.vb-faq { display: flex; flex-direction: column; gap: 10px; max-width: 880px; }
+.vb-faq h3 { font-family: var(--vb-serif); font-style: italic; font-weight: 500; font-size: 24px; line-height: 1.2; color: var(--vb-encre); margin: 28px 0 4px; }
+.vb-faq h3:first-child { margin-top: 0; }
+.vb-faq details { background: #fff; border: 1px solid var(--vb-trait); transition: border-color .2s; }
+.vb-faq details[open] { border-color: var(--vb-encre); }
+.vb-faq summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  padding: 17px 20px 17px 18px; font-family: var(--vb-serif); font-size: 21px; font-weight: 600; line-height: 1.25; color: var(--vb-encre); }
+.vb-faq summary::-webkit-details-marker { display: none; }
+.vb-faq summary::after { content: "+"; flex: none; color: var(--vb-or-encre); font-family: var(--vb-sans); font-size: 24px; font-weight: 400; line-height: 1; }
+.vb-faq details[open] summary::after { content: "\2212"; }
+.vb-faq .rep { padding: 0 20px 18px 18px; font-family: var(--vb-sans); font-size: 15px; line-height: 1.7; color: var(--vb-encre-2); }
+.vb-faq .rep p { margin: 0; }
+.vb-faq .rep a { color: var(--vb-encre); }
+@media (max-width: 900px) {
+  .vb-faq-section { padding: 70px 0 60px; }
+  .vb-faq summary { font-size: 19px; padding: 15px 16px; }
+  .vb-faq .rep { padding: 0 16px 16px; }
+}
 
 /* ---------- Le pied de page commun ---------- */
 .vb-pied { background: var(--vb-pierre); color: var(--vb-sur-pierre); font-family: var(--vb-sans); font-size: 13.5px; }
