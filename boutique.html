@@ -273,6 +273,7 @@
     .fiche h3 { font-size: 36px; }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } html { scroll-behavior: auto; } }
+  @media (max-width: 360px) { .vb-barre .vb-tampon { display: none; } }
 </style>
 </head>
 <body class="vb">
@@ -379,8 +380,8 @@
     <li>Une question sur une commande, une livraison ou un retour se pose à ATP Lab.</li>
   </ol>
   <div class="fin">
-    <p>En tant qu’Affilié atplab, je perçois une commission sur les achats éligibles. Les prix et la disponibilité viennent du site d’ATP Lab au moment où tu ouvres la page. Le prix Vitalité Bohème est le prix d’ATP moins 15 %, calculé comme à leur caisse. Les usages cités sont ceux qu’ATP Lab indique pour chaque produit. Lis l’étiquette et suis le mode d’emploi.</p>
-    <p>Cette page ne recueille rien sur toi. Chez ATP Lab, c’est <a href="https://ca.atplab.com/pages/privacy-policy" target="_blank" rel="noopener">leur politique de confidentialité</a> qui s’applique.<br><a href="index.html">Retour au site de Vitalité Bohème</a></p>
+    <p>En tant qu’Affilié atplab, je perçois une commission sur les achats éligibles. Les prix et la disponibilité viennent du site d’ATP Lab et sont mis à jour chaque jour. Le prix Vitalité Bohème est le prix d’ATP moins 15 %, calculé comme à leur caisse. Les usages cités sont ceux qu’ATP Lab indique pour chaque produit. Lis l’étiquette et suis le mode d’emploi.</p>
+    <p>Cette page ne te demande aucune information personnelle et ne pose aucun témoin. Comme tout le site, elle compte les visites de façon anonyme (<a href="confidentialite.html">politique de confidentialité</a>). Chez ATP Lab, c’est <a href="https://ca.atplab.com/pages/privacy-policy" target="_blank" rel="noopener">leur politique de confidentialité</a> qui s’applique.<br><a href="index.html">Retour au site de Vitalité Bohème</a></p>
   </div>
 </div></footer>
 
@@ -406,7 +407,6 @@
 (function () {
   var BOUTIQUE = 'https://fr.atplab.com', RFSN = '9384830.8cb98c', CLE = 'vb-panier-atp';
 
-  /* ================= Contenu ================= */
   var NOMS = { 'creatine-monohydrate': 'Monohydrate de créatine', 'vitamin-d3k2': 'Vitamine D3K2', 'vitamin-d3': 'Vitamine D3',
     'omega-3-triglyceride': 'Oméga-3 triglycérides', 'isolate': 'ISO', 'e-nos-330g-citrus': 'E-Nos' };
   var FAMILLES = { 'Performance': 'Entraînement', 'General Health': 'Au quotidien', 'Digestive Health': 'Digestion' };
@@ -446,8 +446,6 @@
     'glutamed': 'De la glutamine et de la glycine.',
     'synermag': 'Du magnésium.'
   };
-  /* Ce qu'il y a dedans, sous le nom d'ATP. Tiré des ingrédients médicinaux de la licence
-     (base de Santé Canada, lue le 25 nov. 2026). Sans donnée sûre, rien n'est affiché. */
   var SOUS = {
     'creatine-monohydrate': 'Créatine monohydrate',
     'myoprime': 'Créatine monohydrate, HMB, ATP et vitamine D',
@@ -485,18 +483,14 @@
     'enzimatik-control': 'Enzymes digestives',
     'green-red-whole-foods-100-organic': 'Aliments biologiques en poudre'
   };
-  /* L'ordre de la grille d'ATP Lab triée par ventes (fr.atplab.com/collections/all?sort_by=best-selling,
-     relu le 26 nov. 2026). C'est le classement de leur boutique en ligne seulement. */
   var VENTES = ['total-defense', 'synerzinc', 'omega-3-triglyceride', 'vitamin-d3k2', 'vitamin-d3', 'omega-pure', 'green-red-whole-foods-100-organic', 'syner-c', 'ultra-omega-3',
     'syner_collagen', 'organic-vegan-blend', 'methyl-syner-b', 'inflam-control', 'trans-resveratrol-nmn', 'probio7', 'enzimatik-control', 'gluco-control', 'prebiofib', 'hepatik-defense',
     'synermag', 'mind-mag', 'synersleep', 'cool-down', 'synercalm', 'adrenrgyam', 'synermag-plus', 'grass-fed-whey', 'supreme-beef-protein', 'isolate', 'neuro-prime', 'myoprime', 'eaa',
     'electrolytes-xl', 'glutamed', 'e-nos-330g-citrus', 'pentacarb', 'synerslim', 'creatine-monohydrate', 'alpha-jack-2', 'aromatek', 'total-radiance-collagen', 'estro-control'];
-  /* Les produits dont le nom évoque un effet ne sont pas mis de l'avant, seulement listés dans la gamme. */
-  var PAS_EN_VEDETTE = ['inflam-control', 'gluco-control', 'synerslim', 'estro-control'];
+  var GAMME_SEULEMENT = ['inflam-control', 'gluco-control', 'synerslim', 'estro-control'];
   var OMEGA = ['Source d’acides gras oméga-3 pour le maintien d’une bonne santé.', 'Aide à soutenir la santé cognitive et la fonction cérébrale.', 'Aide à maintenir la santé cardiovasculaire.'];
   var CREATINE = ['Aide à augmenter la performance physique pendant un exercice intense.', 'Augmente la masse musculaire avec un programme d’entraînement en résistance.', 'Améliore la force et la performance lors d’efforts brefs et très intenses répétés, comme les sprints, les sauts ou la musculation.'];
   var USAGES = {
-    /* Monohydrate : seulement les deux usages de sa licence NPN 80146729 (vérifié dans la base de Santé Canada le 25 nov. 2026). */
     'creatine-monohydrate': CREATINE.slice(1), 'myoprime': CREATINE,
     'syner-c': ['Aide l’organisme à métaboliser les gras et les protéines.', 'Aide au développement et au maintien des os, du cartilage, des dents et des gencives.', 'Aide à la formation du tissu conjonctif.'],
     'vitamin-d3k2': ['Aide au développement et au maintien des os et des dents.', 'Aide à l’absorption et à l’utilisation du calcium et du phosphore.'],
@@ -505,7 +499,6 @@
     'e-nos-330g-citrus': ['Aide à maintenir la santé cardiovasculaire.', 'Antioxydant pour le maintien d’une bonne santé.'],
     'synersleep': ['Aide à favoriser temporairement la relaxation.', 'Aide à rétablir le cycle veille-sommeil.', 'Mélatonine à libération prolongée, active jusqu’à 7 heures.'],
     'alpha-jack-2': ['Source de polysaccharides de champignons aux propriétés immunomodulatrices.', 'Fournit des antioxydants.'],
-    /* Electrolytes XL 2.0 : sa licence NPN 80131244 (2024) n'autorise que cet usage. */
     'electrolytes-xl': ['Source d’électrolytes pour le maintien d’une bonne santé.'],
     'supreme-beef-protein': ['Source de protéines qui aide à construire et à réparer les tissus de l’organisme.', 'Source d’acides aminés qui participent à la synthèse des protéines musculaires.', 'Aide à bâtir de la masse maigre, avec un entraînement régulier en musculation et une alimentation saine et équilibrée.'],
     'prebiofib': ['Utilisé en phytothérapie comme laxatif de masse.', 'Aide à soulager doucement la constipation et l’irrégularité.'],
@@ -525,7 +518,6 @@
     'estro-control': ['Aide à soutenir un métabolisme et un équilibre sains des œstrogènes.', 'Fournit des antioxydants pour le maintien d’une bonne santé.']
   };
 
-  /* Les catégories, avec le choix Vitalité Bohème en premier. */
   var CATEGORIES = [
     { id: 'creatine', nom: 'La <i>créatine</i>', onglet: 'Créatine', produits: ['creatine-monohydrate', 'myoprime'],
       texte: 'La monohydrate est la forme de créatine la plus étudiée, en 60 portions. Myoprime est la formule avancée d’ATP Lab, en 30 portions.' },
@@ -570,18 +562,14 @@
     'Cherry and raspberry': ['Cerise et framboise', '#b3123e']
   };
 
-  /* ================= Outils ================= */
   var catalogue = {}, ordre = [], panier = lire(), enLigne = false, teintes = {};
   function $(s, r) { return (r || document).querySelector(s); }
   function argent(c) { return (c / 100).toLocaleString('fr-CA', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' $'; }
   function cents(s) { return Math.round(parseFloat(s) * 100); }
-  /* ATP arrondit le rabais vers le bas (39,99 $ donne 5,99 $, vérifié à leur caisse le 25 nov. 2026). */
   function rabais(c) { return Math.floor(c * 15 / 100); }
-  /* Black Friday d'ATP : leur rabais s'applique à leur caisse. Jusqu'au 30 nov. inclus (heure du Québec), on affiche leurs prix tels quels. */
   var SOLDES_ATP = Date.now() < Date.parse('2026-12-01T05:00:00Z');
   function avant(v) { var a = v.compare_at_price ? cents(v.compare_at_price) : 0; return a > cents(v.price) ? a : cents(v.price); }
   function solde(v) { return SOLDES_ATP || avant(v) > cents(v.price); }
-  /* lignes : [{ v: variante, q: quantité }]. Le 15 % ne s'applique qu'aux produits qui ne sont pas en solde. */
   function compter(lignes) {
     var atp = 0, base = 0, barre = 0;
     lignes.forEach(function (l) { var c = cents(l.v.price) * l.q; atp += c; barre += avant(l.v) * l.q; if (!solde(l.v)) base += c; });
@@ -624,7 +612,6 @@
     return b;
   }
 
-  /* ================= Le bloc d'achat ================= */
   function acheteur(h, onChange) {
     var p = catalogue[h], box = document.createElement('div');
     box.className = 'achat';
@@ -695,7 +682,6 @@
     return el;
   }
 
-  /* ================= Les sections ================= */
   function section(id, titre, texte, classe) {
     var s = document.createElement('section');
     s.className = 'section large' + (classe ? ' ' + classe : ''); s.id = id; s.setAttribute('aria-labelledby', 't-' + id);
@@ -711,7 +697,7 @@
   function dessinerVentes(main) {
     var s = section('ventes', 'Les plus <i>vendus</i>', 'Les produits qui partent le plus sur la boutique en ligne d’ATP Lab, dans leur ordre.');
     var r = document.createElement('div'); r.className = 'rangee';
-    VENTES.filter(function (h) { return existe(h) && PAS_EN_VEDETTE.indexOf(h) < 0; }).slice(0, 8)
+    VENTES.filter(function (h) { return existe(h) && GAMME_SEULEMENT.indexOf(h) < 0; }).slice(0, 8)
       .forEach(function (h) { var t = tuile(h); $('.socle', t).insertAdjacentHTML('afterbegin', '<span class="rang-vente">N° ' + (VENTES.indexOf(h) + 1) + '</span>'); r.appendChild(t); });
     s.appendChild(r); main.appendChild(s);
   }
@@ -746,7 +732,6 @@
   function dessinerCategories(main) {
     CATEGORIES.forEach(function (c) {
       var prods = c.produits.filter(existe); if (!prods.length) return;
-      /* Un produit épuisé chez ATP passe en fin de section. */
       var dispo = function (h) { return catalogue[h].variants.some(function (v) { return v.available; }) ? 0 : 1; };
       prods = prods.slice(0, 1).concat(prods.slice(1).sort(function (a, b) { return dispo(a) - dispo(b); }));
       var s = section(c.id, c.nom, c.texte);
@@ -791,8 +776,6 @@
       entrees.forEach(function (en) {
         if (!en.isIntersecting) return;
         o.querySelectorAll('a').forEach(function (a) { a.classList.toggle('actif', a.dataset.cible === en.target.id); });
-        /* On fait glisser seulement la barre d'onglets, jamais la page : scrollIntoView
-           interrompait le défilement en cours et faisait sauter la page entre les sections. */
         var actif = o.querySelector('.actif');
         if (actif && o.scrollWidth > o.clientWidth) o.scrollLeft = actif.offsetLeft - (o.clientWidth - actif.offsetWidth) / 2;
       });
@@ -800,7 +783,6 @@
     liens.forEach(function (l) { var s = document.getElementById(l[0]); if (s) io.observe(s); });
   }
 
-  /* ================= La fiche ================= */
   function ouvrirFiche(h) {
     var p = catalogue[h]; if (!p) return;
     var corps = $('#fiche-corps'); corps.innerHTML = '';
@@ -815,7 +797,6 @@
     ouvrir($('#fiche'));
   }
 
-  /* ================= Le panier ================= */
   function ajouter(h, v, silence) {
     var l = panier.find(function (x) { return x.id === v.id; });
     if (l) l.q = Math.min(l.q + 1, 20); else panier.push({ id: v.id, h: h, q: 1 });
@@ -857,7 +838,6 @@
     window.open(BOUTIQUE + '/cart/' + panier.map(function (l) { return l.id + ':' + l.q; }).join(',') + (SOLDES_ATP ? '' : '?discount=VB15'), '_blank', 'noopener');
   });
 
-  /* ================= Panneaux ================= */
   var voile = $('#voile'), actif = null, dernier = null;
   function ouvrir(pan) {
     if (actif && actif !== pan) fermer(true);
@@ -875,9 +855,6 @@
   voile.addEventListener('click', function () { fermer(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fermer(); });
 
-  /* ================= Chargement ================= */
-  /* Les prix du jour : une seule lecture d'ATP par jour, publiée dans prix-atp.json.
-     Sans fichier récent, la page lit la boutique d'ATP comme avant. */
   function lirePrix() {
     return fetch('prix-atp.json?j=' + new Date().toISOString().slice(0, 10))
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })

@@ -48,13 +48,13 @@ var servicesData = {
     fr: {
       titre: 'Relaxation Suédoise',
       tag: 'Détente & douceur',
-      desc: `Le massage relaxation est une invitation à lâcher prise. Des mouvements lents, fluides et enveloppants sur l'ensemble du corps libèrent les tensions accumulées, calment le système nerveux et invitent à une profonde tranquillité.`,
+      desc: `Le massage relaxation est une invitation à lâcher prise. Des mouvements lents, fluides et enveloppants sur l'ensemble du corps, pensés pour la détente.`,
       bienfaits: `<strong>Ce qu'on vient souvent y chercher :</strong> déposer le stress, un corps plus détendu, un meilleur repos. Les effets varient d'une personne à l'autre, et la massothérapie ne remplace pas un avis médical.`
     },
     en: {
       titre: 'Swedish Relaxation',
       tag: 'Relaxation & softness',
-      desc: 'The relaxation massage is an invitation to let go. Slow, fluid and enveloping movements over the entire body release accumulated tension, calm the nervous system and invite a state of deep tranquility.',
+      desc: 'The relaxation massage is an invitation to let go. Slow, fluid and enveloping movements over the entire body, designed for relaxation.',
       bienfaits: '<strong>What people usually come for:</strong> letting go of stress, a more relaxed body, better rest. Effects vary from person to person, and massage therapy does not replace medical advice.'
     }
   },
@@ -69,7 +69,7 @@ var servicesData = {
     en: {
       titre: 'Therapeutic Massage',
       tag: 'Targeted & personalised',
-      desc: 'The therapeutic massage addresses muscle pain, chronic tension and physical discomfort. Each session is personalized using specific techniques to target problem areas and promote recovery.',
+      desc: 'The therapeutic massage addresses muscle pain, chronic tension and physical discomfort. Each session is personalized using specific techniques to target problem areas.',
       bienfaits: '<strong>What people usually come for:</strong> tension relief, easier movement, a body that recovers better. Effects vary from person to person, and massage therapy does not replace medical advice.'
     }
   },
@@ -81,7 +81,7 @@ var servicesData = {
       desc: `Inspiré des traditions hawaïennes, le Lomi Lomi est une expérience sensorielle à part entière. Un soin qui voyage à travers le corps avec une fluidité rare — plus proche d'une méditation en mouvement que d'un massage traditionnel.
 
 À noter : ce soin implique un drapage très minimaliste. Le toucher couvre de nombreuses zones du corps et peut être considéré comme invasif. Réservé à un public averti.`,
-      bienfaits: '<strong>Bienfaits :</strong> détente profonde, circulation améliorée, relâchement du fascia, sentiment de légèreté et de fluidité.'
+      bienfaits: "<strong>Ce qu'on vient souvent y chercher :</strong> une détente profonde et un toucher d'une grande fluidité. Les effets varient d'une personne à l'autre."
     },
     en: {
       titre: 'Lomi Lomi Inspired',
@@ -89,7 +89,7 @@ var servicesData = {
       desc: `Rooted in Hawaiian tradition, Lomi Lomi is a sensory experience unlike any other. A treatment that moves through the body with rare fluidity — closer to a moving meditation than a traditional massage.
 
 Please note: this treatment involves very minimal draping. Touch covers many areas of the body and may be considered invasive. For informed clients only.`,
-      bienfaits: '<strong>Benefits:</strong> deep relaxation, improved circulation, fascial release, feeling of lightness and fluidity.'
+      bienfaits: '<strong>What people usually come for:</strong> deep relaxation and a touch of great fluidity. Effects vary from person to person.'
     }
   },
   couple: {
@@ -98,13 +98,13 @@ Please note: this treatment involves very minimal draping. Touch covers many are
       titre: 'Cours de massage en couple',
       tag: 'Connexion & partage',
       desc: `Une activité de connexion de 3 heures pour les couples qui souhaitent se retrouver autrement. Sous la guidance de votre massothérapeute, vous apprendrez à vous toucher avec intention — un toucher ancré, thérapeutique et profondément humain. Chaque participant reçoit environ 1h15 de massage. Note : cette formation n'est pas certifiée.`,
-      bienfaits: '<strong>Bienfaits :</strong> renforcement du lien affectif, apprentissage de techniques réelles, détente partagée, cadeau parfait pour deux.'
+      bienfaits: "<strong>Ce qu'on vient souvent y chercher :</strong> un temps de connexion à deux, apprendre à masser, un cadeau pour deux."
     },
     en: {
       titre: 'Couples Massage Course',
       tag: 'Connection & sharing',
       desc: "A 3-hour connection experience for couples looking to reconnect differently. Under the guidance of your massage therapist, you'll learn to touch with intention — a grounded, therapeutic and deeply human touch. Each participant receives approximately 1h15 of massage. Note: this course is not a certified training.",
-      bienfaits: '<strong>Benefits:</strong> strengthened emotional bond, real massage techniques, shared relaxation, the perfect gift for two.'
+      bienfaits: '<strong>What people usually come for:</strong> a time of connection for two, learning to massage, a gift for two.'
     }
   }
 };
