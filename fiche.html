@@ -216,6 +216,8 @@
     /* Champ date manuelle */
     input.date-manuelle::placeholder { color: #b0a090; font-style: italic; letter-spacing: 1px; }
     input.date-manuelle:focus::placeholder { color: transparent; }
+    .ddn-cal { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 12px; letter-spacing: 1px; color: #8a7a6a; cursor: pointer; }
+    .ddn-cal input[type="date"] { width: auto; flex: 0 1 auto; padding: 6px 8px; font-size: 14px; }
 
     @media (max-width: 640px) {
       .fiche-body { padding: 40px 20px 60px; }
@@ -412,6 +414,8 @@
           <label class="field-label" data-fr>Date de naissance *</label>
           <label class="field-label" data-en>Date of birth *</label>
           <input type="text" name="ddn" id="ddn" class="date-manuelle" placeholder="AAAA-MM-JJ" maxlength="10" inputmode="numeric" autocomplete="bday" />
+          <!-- 2026-12-14 (Kevin) : taper la date d'un trait OU la choisir dans un calendrier. Les deux restent pareils. -->
+          <label class="ddn-cal"><span data-fr>ou dans le calendrier</span><span data-en>or from the calendar</span><input type="date" id="ddn-cal" aria-label="Calendrier" /></label>
         </div>
         <div class="field-group">
           <label class="field-label" data-fr>Téléphone *</label>
@@ -603,8 +607,8 @@
            douce est une noix, et les huiles essentielles, la cire et le latex réagissent aussi.
            C'est la seule contre-indication qui peut se déclencher pendant la séance elle-même. -->
       <div class="field-group" style="margin-top:16px;">
-        <label class="field-label" data-fr>Allergies ou sensibilités *</label>
-        <label class="field-label" data-en>Allergies or sensitivities *</label>
+        <label class="field-label" data-fr>Allergies ou sensibilités</label>
+        <label class="field-label" data-en>Allergies or sensitivities</label>
         <input type="text" name="allergies" id="allergies" placeholder="Aucune" />
       </div>
       <div class="field-group" style="margin-top:16px;">

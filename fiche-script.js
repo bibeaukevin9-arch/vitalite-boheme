@@ -117,6 +117,17 @@ function toggleLang() { applyLang(currentLang === 'fr' ? 'en' : 'fr'); }
     var mm = String(today.getMonth() + 1).padStart(2, '0');
     var dd = String(today.getDate()).padStart(2, '0');
     ddnInput.max = yyyy + '-' + mm + '-' + dd;
+    // 2026-12-14 : le calendrier et la date tapée restent pareils, dans les deux sens.
+    var cal = document.getElementById('ddn-cal');
+    if (cal) {
+      cal.max = ddnInput.max; cal.min = '1900-01-01';
+      cal.addEventListener('change', function() {
+        if (/^\d{4}-\d{2}-\d{2}$/.test(cal.value)) { ddnInput.value = cal.value; ddnInput.dispatchEvent(new Event('input', { bubbles: true })); }
+      });
+      ddnInput.addEventListener('input', function() {
+        if (/^\d{4}-\d{2}-\d{2}$/.test(ddnInput.value)) cal.value = ddnInput.value;
+      });
+    }
   }
 })();
 
@@ -790,7 +801,7 @@ function soumettreFormulaire(e) {
     { n: 'ddn',            fr: 'Date de naissance', en: 'Date of birth' },
     { n: 'adresse',        fr: 'Adresse',           en: 'Address' },
     { n: 'telephone',      fr: 'Téléphone',         en: 'Phone' },
-    { n: 'allergies',      fr: 'Allergies (écris « aucune » s\'il n\'y en a pas)', en: 'Allergies (write “none” if there are none)' },
+    // 2026-12-14 (Kevin) : « Allergies ou sensibilités » est facultatif. Vide = aucune déclarée.
     { n: 'date_signature', fr: 'Date de signature', en: 'Signature date' }
   ];
   champsTxt.forEach(function(c) {
