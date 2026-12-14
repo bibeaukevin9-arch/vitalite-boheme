@@ -443,6 +443,12 @@
     .jour.choisi:has(.etoile), .heure.collee.choisi { box-shadow: inset 0 2px 0 var(--vb-or), inset 0 -3px 0 var(--vb-or); }
     /* Venu de la fiche d'un soin : les durées de ce soin dans un encadré doré, en attendant le choix */
     .soin.suggere { border: 1px solid var(--vb-or); box-shadow: inset 0 0 0 1px var(--vb-or); }
+    /* Le badge de la boutique (boutique.html, .badge), posé sur le 90 minutes avec « Le plus choisi » (Kevin, 14 déc.).
+       Même pilule, mêmes couleurs, même étoile, même taille. Il chevauche le trait du haut pour ne pas cacher « 90 min ». */
+    .soin .badge { position: absolute; right: 8px; top: -12px; z-index: 1; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px 6px 10px;
+      border-radius: 30px; background: var(--vb-pierre); color: var(--vb-or-clair); font-family: var(--vb-sans); font-size: 12px; font-weight: 400;
+      letter-spacing: .06em; line-height: 1; white-space: nowrap; }
+    .soin .badge svg { width: 13px; height: 13px; fill: var(--vb-or-clair); flex: none; }
 
     /* Agenda A « Bordure franche » : libre = contour foncé ; complet = crème, chiffre barré ; choisi = cadre d'or */
     .jour, .heure, .heure.collee { border-color: var(--vb-encre-3); }
@@ -1152,6 +1158,7 @@ function rendreSoins() {
   var html = SOINS.map(function(s) {
     var h = s.min >= 120 ? (s.min / 60) + ' <small>h</small>' : s.min + ' <small>min</small>';
     return '<button type="button" class="soin" data-id="' + s.id + '">' +
+      (s.id === 'suedois90' ? '<span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.3 6.3L12 16.8 6.4 20l1.3-6.3L2.9 9.4l6.4-.7z"/></svg>' + T('Le plus choisi', 'Most chosen') + '</span>' : '') +
       '<div class="duree">' + h + '</div>' +
       '<div class="nom">' + T(s.fr, s.en) + '</div>' +
       '<div class="prix"><b>' + s.prix + ' $</b><small>+ tx</small></div></button>';
