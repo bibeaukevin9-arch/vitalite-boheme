@@ -197,3 +197,13 @@ body.vb-texte *, body.vb-texte *::before, body.vb-texte *::after { box-sizing: b
 .vb-pied-bas { flex: 1 1 100%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; }
 .vb-pied-bas > span:empty { display: none; }
 @media (min-width: 701px) { .vb-pied-bas > span:last-child { text-align: right; } }
+
+/* FAQ de l'accueil fermée en une seule barre (15 déc. 2026) */
+.vb-faq-section:has(.vb-faq-tout) { padding: 48px 0; }
+.vb-faq-tout { max-width: 880px; border-top: 1px solid var(--vb-encre); border-bottom: 1px solid var(--vb-encre); }
+.vb-faq-tout > summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 20px 4px; }
+.vb-faq-tout > summary::-webkit-details-marker { display: none; }
+.vb-faq-tout > summary::after { content: "+"; flex: none; color: var(--vb-or-encre); font-family: var(--vb-sans); font-size: 30px; line-height: 1; }
+.vb-faq-tout[open] > summary::after { content: "\2212"; }
+.vb-faq-barre { margin: 0; font-family: var(--vb-serif); font-weight: 400; font-size: clamp(30px, 3.4vw, 42px); line-height: 1; letter-spacing: .02em; color: var(--vb-encre); }
+.vb-faq-tout > .vb-faq { padding: 6px 0 28px; }
