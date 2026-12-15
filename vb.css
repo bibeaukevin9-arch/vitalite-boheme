@@ -191,3 +191,9 @@ body.vb-texte *, body.vb-texte *::before, body.vb-texte *::after { box-sizing: b
   .vb-carte { padding: 24px 18px 22px; }
   .vb-carte h2 { font-size: 26px; }
 }
+
+/* Pied de page en deux lignes (Kevin, 15 déc. 2026) : la ville et le téléphone à gauche, le © à droite.
+   Au téléphone, les deux s'empilent. */
+.vb-pied-bas { flex: 1 1 100%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; }
+.vb-pied-bas > span:empty { display: none; }
+@media (min-width: 701px) { .vb-pied-bas > span:last-child { text-align: right; } }

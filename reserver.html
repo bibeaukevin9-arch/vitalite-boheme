@@ -21,7 +21,7 @@
   <link rel="apple-touch-icon" href="images/apple-touch-icon-vb.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="vb.css?v=20261208b">
+  <link rel="stylesheet" href="vb.css?v=20261215a">
   <style>
     :root {
       --noir: #14100d; --noir-doux: #1e1915;
@@ -629,8 +629,11 @@
 <footer class="vb-pied">
   <div class="vb-pied-in">
     <a class="vb-marque" href="index.html">Vitalité <i>Bohème</i></a>
-    <span><span id="pied-quoi"><span data-fr>Vitalité Bohème · Massothérapie · Waterville, Estrie · </span><span data-en>Vitalité Bohème · Massage therapy · Waterville, Estrie · </span></span><a href="tel:+14383683282" id="pied-tel">438 368-3282</a><span data-fr> · Site créé par Vitalité Bohème</span><span data-en> · Website by Vitalité Bohème</span></span>
     <nav aria-label="Pied de page"><a href="fiche.html"><span data-fr>Questionnaire</span><span data-en>Intake form</span></a><a href="confidentialite.html"><span data-fr>Confidentialité</span><span data-en>Privacy</span></a></nav>
+    <div class="vb-pied-bas">
+      <span><span id="pied-quoi"><span data-fr>Massothérapie à Waterville, près de Sherbrooke · Membre RMPQ · </span><span data-en>Massage therapy in Waterville, near Sherbrooke · RMPQ member · </span></span><a href="tel:+14383683282" id="pied-tel">438 368-3282</a></span>
+      <span>© 2026 Vitalité Bohème · <span data-fr>Tous droits réservés · Site créé par Vitalité Bohème</span><span data-en>All rights reserved · Website by Vitalité Bohème</span></span>
+    </div>
   </div>
 </footer>
 <script>
@@ -755,8 +758,8 @@ function rangerMassotherapie(ami) {
   mettre('r-sous', 'Ton moment, à ton rythme. Kevin te répond lui-même.',
                    'Your moment, at your pace. Kevin answers you himself.');
   mettre('toi-sous', 'Le nécessaire, rien de plus.', 'Only what is needed.');
-  mettre('pied-quoi', 'Vitalité Bohème · Waterville, Estrie · ',
-                      'Vitalité Bohème · Waterville, Estrie · ');
+  mettre('pied-quoi', 'Waterville, près de Sherbrooke · ',
+                      'Waterville, near Sherbrooke · ');
   var n = $('champ-note'); if (n) n.hidden = ami;
   ['2', '3'].forEach(function (p) {
     var e = document.querySelector('#pas span[data-pas="' + p + '"]');
