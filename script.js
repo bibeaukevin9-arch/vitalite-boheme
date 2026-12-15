@@ -3,8 +3,11 @@
   var cta  = document.getElementById('cta-flottant');
   var hero = document.getElementById('hero');
   if (!cta || !hero) return;
+  // 2026-12-15 : le bouton s'efface quand le pied de page arrive, pour ne plus le cacher.
+  var pied = document.querySelector('.vb-pied');
   window.addEventListener('scroll', function() {
-    cta.classList.toggle('visible', window.scrollY > hero.offsetHeight * 0.6);
+    var piedVu = pied && pied.getBoundingClientRect().top < window.innerHeight;
+    cta.classList.toggle('visible', window.scrollY > hero.offsetHeight * 0.6 && !piedVu);
   }, { passive: true });
 }());
 
