@@ -13,10 +13,10 @@
   document.addEventListener('click', function (e) { if (!e.target.closest('.vb-barre')) poser(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') poser(false); });
   /* La page où on est s'allume en or. */
-  var ici = location.pathname.split('/').pop() || 'index.html';
+  var ici = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '');
   menu.querySelectorAll('a').forEach(function (a) {
     var cible = (a.getAttribute('href') || '').split('#')[0];
-    if (cible && cible === ici && !a.getAttribute('href').includes('#')) a.setAttribute('aria-current', 'page');
+    if (cible && cible.replace(/^\//, '').replace(/\.html$/, '') === ici && !a.getAttribute('href').includes('#')) a.setAttribute('aria-current', 'page');
   });
 })();
 

@@ -513,8 +513,9 @@ function dessinerCollant(c) {
   if (c.el.classList) c.el.classList.toggle('point', r < 12);
 }
 function etiquettesDouleur() {
-  if (!REG || !zonesDouleur.length) return [];
-  var a = analyserCorps(zonesDouleur.map(function (c) {
+  var comptes = zonesDouleur.filter(function (c) { return !seulementDansZone(c); });
+  if (!REG || !comptes.length) return [];
+  var a = analyserCorps(comptes.map(function (c) {
     return { x: c.x / 100 * MASQUE_W, y: c.y / 100 * MASQUE_H, r: Math.max(1, c.d / 2 * MASQUE_W) };
   }));
   return unirZones(a.regions, a.entier).map(function (e) { return { nom: e.nom, deux: e.deux, muscles: musclesDe(e, a.grpParReg) }; });
@@ -567,8 +568,11 @@ function collantSous(xPct, yPct) {
   });
   return best;
 }
-// La zone génitale : on n'y pose rien. Le carré d'avant (x 21–33 %, y 44–49 %) couvrait les deux hanches.
+// La zone génitale : le collant s'y pose comme ailleurs, mais un petit point
+// resté seulement dedans n'est pas nommé et s'efface tout seul.
 function zoneGenitale(xPct, yPct) { return xPct >= 25 && xPct <= 29 && yPct >= 44 && yPct <= 49.5; }
+function seulementDansZone(c) { return zoneGenitale(c.x, c.y) && c.d <= 0.04; }
+function effacerSiZone(c) { if (seulementDansZone(c)) setTimeout(function () { if (zonesDouleur.indexOf(c) >= 0 && seulementDansZone(c)) enleverCollant(c); }, 350); }
 
 // Le doigt sur le corps : touche courte = poser ou enlever ; appui long = le collant grandit tant qu'on tient.
 var appuiCorps = null;
@@ -584,7 +588,7 @@ var appuiCorps = null;
     if (stickerMode) return;
     a.minuterie = setTimeout(function () {
       if (appuiCorps !== a || a.bouge) return;
-      var c = a.sur || ((zoneGenitale(p.x, p.y) || !REG) ? null : poserCollant(p.x, p.y));
+      var c = a.sur || (!REG ? null : poserCollant(p.x, p.y));
       if (!c) return;
       a.pousse = c;
       var t0 = performance.now(), d0 = c.d;
@@ -605,10 +609,11 @@ var appuiCorps = null;
   function fin(e) {
     var a = appuiCorps; if (!a) return;
     clearTimeout(a.minuterie); appuiCorps = null;
+    if (a.pousse) effacerSiZone(a.pousse);
     if (a.pousse || a.bouge || e.type === 'pointercancel') return;
     if (stickerMode) { placerSticker(e); return; }
     if (a.sur) { enleverCollant(a.sur); return; }
-    if (!zoneGenitale(a.p.x, a.p.y) && REG) poserCollant(a.p.x, a.p.y);
+    if (REG) effacerSiZone(poserCollant(a.p.x, a.p.y));
   }
   wrap.addEventListener('pointerup', fin);
   wrap.addEventListener('pointercancel', fin);
